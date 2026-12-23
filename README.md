@@ -1,4 +1,4 @@
-#Avokado Fiyat Takibi
+# Avokado Fiyat Takibi
 
 Birkaç marketin herkese açık ürün sayfasından avokado fiyatını günde bir kez okuyan, sonucu JSON dosyasında biriktiren ve bir grafik sayfasında gösteren proje.
 
