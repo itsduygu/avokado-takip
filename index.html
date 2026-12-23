@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avokado Fiyat Takibi</title>
+<meta name="description" content="Şok, Happy Center ve Pekdemir’de avokado fiyatları takibi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yesil: #3f6b1c; --yesil-koyu: #2c4d12; --krem: #e9f0b5; --beyaz: #ffffff;
+    --pembe: #ffe3ec; --pembe-koyu: #ff5c8a; --siyah: #141414; --muted: #6a4b55; --line: #f6c1d1;
+    --baslik: "Bricolage Grotesque", ui-rounded, system-ui, sans-serif;
+    --govde: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  a { color: inherit; }
+  body { margin: 0; background: var(--pembe); color: var(--siyah); font-family: var(--govde); line-height: 1.5; }
+  .kap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  nav.ust { background: var(--yesil); color: var(--beyaz); }
+  nav.ust .kap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .marka { font-family: var(--baslik); font-weight: 800; font-size: 1.3rem; text-decoration: none; }
+  .menu { display: flex; gap: 20px; font-size: .95rem; }
+  .menu a { text-decoration: none; opacity: .9; }
+  .menu a:hover { opacity: 1; text-decoration: underline; }
+
+  .hero { display: grid; grid-template-columns: 1fr 340px; gap: 20px; margin: 28px 0 8px; }
+  .kart { background: var(--beyaz); border: 1px solid var(--line); border-radius: 20px; }
+  .tanitim { display: flex; align-items: center; gap: 26px; padding: 28px; }
+  .gorsel { flex: none; width: 124px; height: 144px; background: var(--pembe); border-radius: 18px; display: grid; place-items: center; }
+  .gorsel svg { width: 74px; height: 86px; }
+  .ust-etiket { font-size: .75rem; font-weight: 700; letter-spacing: .1em; color: var(--yesil); }
+  h1 { font-family: var(--baslik); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -.02em; margin: 6px 0 14px; }
+  .cipler { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cip { background: var(--pembe); border-radius: 999px; padding: 4px 12px; font-size: .85rem; color: var(--muted); }
+
+  .panel { background: var(--yesil); color: var(--beyaz); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .panel .satir-ust { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .75rem; font-weight: 700; letter-spacing: .1em; }
+  .panel .market { background: rgba(255,255,255,.16); border-radius: 999px; padding: 4px 12px; font-size: .85rem; letter-spacing: 0; font-weight: 600; }
+  .panel .fiyat { font-family: var(--baslik); font-weight: 800; font-size: 3.2rem; line-height: 1; margin-top: 6px; }
+  .panel .alt { opacity: .85; font-size: .9rem; }
+  .tasarruf { background: var(--krem); color: var(--yesil); border-radius: 999px; padding: 4px 12px; font-size: .85rem; font-weight: 700; align-self: flex-start; }
+  .dugme { margin-top: 8px; background: var(--krem); color: var(--yesil-koyu); border-radius: 12px; padding: 12px; text-align: center; font-weight: 800; text-decoration: none; }
+  .dugme:hover { background: var(--beyaz); }
+
+  h2 { font-family: var(--baslik); font-size: 1.4rem; font-weight: 700; margin: 32px 0 12px; scroll-margin-top: 16px; }
+  .liste { overflow: hidden; }
+  .satir { display: grid; grid-template-columns: 28px 1fr auto auto auto; align-items: center; gap: 14px; padding: 14px 20px; border-top: 1px solid var(--line); }
+  .satir:first-child { border-top: 0; }
+  .sira { color: var(--muted); font-weight: 700; }
+  .ad { font-weight: 700; }
+  .ad small { display: block; margin-left: 18px; font-weight: 400; color: var(--muted); font-size: .8rem; }
+  .nokta { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+  .tutar { font-family: var(--baslik); font-weight: 800; font-size: 1.3rem; }
+  .fark { min-width: 90px; text-align: right; font-size: .85rem; color: var(--muted); }
+  .fark.iyi { color: var(--yesil); font-weight: 700; }
+  .git { font-size: .85rem; font-weight: 700; color: var(--yesil); text-decoration: none; border: 1px solid var(--yesil); border-radius: 10px; padding: 6px 12px; }
+  .git:hover { background: var(--yesil); color: var(--beyaz); }
+
+  .grafik { padding: 18px; }
+  .grafik-kutu { position: relative; height: 340px; }
+
+  #ornek, #hata { margin-top: 20px; padding: 10px 14px; border-radius: 12px; background: var(--beyaz); border: 2px dashed var(--yesil); }
+  details.kart { margin-top: 28px; padding: 16px 20px; }
+  summary { cursor: pointer; font-weight: 700; }
+  details ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); font-size: .9rem; }
+  details li { margin-bottom: 6px; }
+
+  footer { background: var(--siyah); color: var(--beyaz); padding: 22px 0; margin-top: 40px; font-size: .9rem; }
+  footer strong { color: var(--pembe-koyu); }
+  footer a { color: var(--krem); }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; }
+    .tanitim { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 640px) {
+    .menu .gizle { display: none; }
+    .satir { grid-template-columns: 22px 1fr auto; gap: 10px; padding: 14px; }
+    .fark, .git { display: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="ust">
+  <div class="kap">
+    <a class="marka" href="#">Avokado Takip</a>
+    <div class="menu">
+      <a href="#fiyatlar">Fiyatlar</a>
+      <a href="#gecmis">Geçmiş</a>
+      <a class="gizle" href="https://github.com/itsduygu/avokado-takip" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="gizle" href="https://itsduygu.github.io/">itsduygu</a>
+    </div>
+  </div>
+</nav>
+
+<main class="kap">
+  <div id="ornek" hidden>Şu an <strong>örnek veri</strong> gösteriliyor, gerçek fiyatlar değil.</div>
+  <div id="hata" hidden>Veri okunamadı. Sayfayı dosya olarak değil, yerel sunucuyla aç: <code>python3 -m http.server</code></div>
+
+  <section class="hero">
+    <div class="kart tanitim">
+      <div class="gorsel" aria-hidden="true">
+        <svg viewBox="0 0 120 140">
+          <path d="M60 6C78 6 86 30 94 52c10 28 18 44 6 66-10 18-70 18-80 0C8 96 16 80 26 52 34 30 42 6 60 6Z" fill="#3f6b1c"/>
+          <path d="M60 20c13 0 19 18 26 36 8 22 15 36 6 54-8 14-56 14-64 0-9-18-2-32 6-54 7-18 13-36 26-36Z" fill="#e9f0b5"/>
+          <circle cx="60" cy="88" r="17" fill="#7a4a2b"/>
+          <circle cx="54" cy="82" r="5" fill="#a56a43"/>
+        </svg>
+      </div>
+      <div>
+
+        <h1>Avokado Fiyatları</h1>
+        <div class="cipler" id="cipler"></div>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="satir-ust"><span>EN UYGUN FİYAT</span><span class="market" id="p-market">…</span></div>
+      <div class="fiyat" id="p-fiyat">…</div>
+      <div class="alt">adet başına</div>
+      <div class="tasarruf" id="p-tasarruf"></div>
+      <a class="dugme" id="p-git" href="#" target="_blank" rel="noopener noreferrer">Markete git ↗</a>
+    </aside>
+  </section>
+
+  <h2 id="fiyatlar">Marketler</h2>
+  <div class="kart liste" id="liste"></div>
+
+  <h2 id="gecmis">Fiyat geçmişi</h2>
+  <div class="kart grafik"><div class="grafik-kutu"><canvas id="grafik"></canvas></div></div>
+
+  <details class="kart">
+    <summary>Notlar ve nasıl çalışır</summary>
+    <ul>
+      <li>Fiyatlar marketlerin herkese açık ürün sayfalarından okunur. robots.txt kuralları kontrol edilir.</li>
+      <li>Fiyatlar şubeye ya da adrese göre değişebilir. </li>
+      <li>Kişisel ve eğitim amaçlı bir projedir, marketlerle bağlantısı yoktur. Ayrıntılar README’de.</li>
+    </ul>
+  </details>
+</main>
+
+<footer>
+  <div class="kap">made by <strong>itsduygu</strong> · <a href="https://github.com/itsduygu/avokado-takip" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+  const MARKETLER = [
+    { anahtar: 'sok',      ad: 'Şok',          renk: '#f2c200', url: 'https://www.sokmarket.com.tr/avokado-adet-p-36252' },
+    { anahtar: 'happy',    ad: 'Happy Center', renk: '#f97316', url: 'https://www.happycenter.com.tr/avokado' },
+    { anahtar: 'pekdemir', ad: 'Pekdemir',     renk: '#2fa84f', url: 'https://www.pekdemir.com/avokado-adet' }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const tl = n => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+  const gun = t => new Date(t + 'T00:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+  const css = ad => getComputedStyle(document.documentElement).getPropertyValue(ad).trim();
+
+
+  function ornekVeri() {
+    const cikti = [], bugun = new Date();
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(bugun); d.setDate(bugun.getDate() - i);
+      cikti.push({
+        tarih: d.toISOString().slice(0, 10),
+        sok: +(49 + Math.sin(i / 2) * 3).toFixed(2),
+        happy: +(61 + Math.sin(i / 4) * 2).toFixed(2),
+        pekdemir: +(45 + Math.cos(i / 3) * 1.5).toFixed(2)
+      });
+    }
+    return cikti;
+  }
+
+  async function veriyiAl() {
+    if (location.hash === '#ornek') { $('ornek').hidden = false; return ornekVeri(); }
+    const cevap = await fetch('data/avokado.json', { cache: 'no-store' });
+    if (!cevap.ok) throw new Error('HTTP ' + cevap.status);
+    return cevap.json();
+  }
+
+  function sayfayiDoldur(veri) {
+    const son = MARKETLER.map(m => {
+      for (let i = veri.length - 1; i >= 0; i--) {
+        if (typeof veri[i][m.anahtar] === 'number') return { ...m, fiyat: veri[i][m.anahtar] };
+      }
+      return { ...m, fiyat: null };
+    });
+    const fiyatli = son.filter(s => s.fiyat !== null).sort((a, b) => a.fiyat - b.fiyat);
+    const yok = son.filter(s => s.fiyat === null);
+    if (!fiyatli.length) throw new Error('fiyat yok');
+    const ucuz = fiyatli[0], pahali = fiyatli[fiyatli.length - 1];
+
+    $('cipler').innerHTML = [
+      `${fiyatli.length} market`,
+      `${veri.length} günlük kayıt`,
+      `son güncelleme: ${gun(veri[veri.length - 1].tarih)}`
+    ].map(t => `<span class="cip">${t}</span>`).join('');
+
+    $('p-market').textContent = ucuz.ad;
+    $('p-fiyat').textContent = tl(ucuz.fiyat);
+    $('p-git').href = ucuz.url;
+    if (fiyatli.length > 1 && pahali.fiyat > ucuz.fiyat) {
+      const yuzde = Math.round((pahali.fiyat - ucuz.fiyat) / pahali.fiyat * 100);
+      $('p-tasarruf').textContent = `En pahalıya göre %${yuzde} tasarruf`;
+    } else {
+      $('p-tasarruf').style.display = 'none';
+    }
+
+    $('liste').innerHTML = fiyatli.concat(yok).map((s, i) => {
+      const f = s.fiyat;
+      const fark = f === null ? 'veri yok' : f === ucuz.fiyat ? 'en uygun' : '+' + tl(f - ucuz.fiyat);
+      return `<div class="satir">
+        <span class="sira">${i + 1}</span>
+        <div class="ad"><span class="nokta" style="background:${s.renk}"></span>${s.ad}${s.not ? `<small>${s.not}</small>` : ''}</div>
+        <div class="tutar">${f !== null ? tl(f) : '—'}</div>
+        <div class="fark ${f === ucuz.fiyat ? 'iyi' : ''}">${fark}</div>
+        <a class="git" href="${s.url}" target="_blank" rel="noopener noreferrer">Markete git ↗</a>
+      </div>`;
+    }).join('');
+  }
+
+  function grafigiCiz(veri) {
+    Chart.defaults.font.family = 'Figtree, system-ui, sans-serif';
+    Chart.defaults.color = css('--muted');
+    Chart.defaults.borderColor = css('--line');
+    new Chart($('grafik'), {
+      type: 'line',
+      data: {
+        labels: veri.map(k => gun(k.tarih)),
+        datasets: MARKETLER.map(m => ({
+          label: m.ad,
+          data: veri.map(k => (typeof k[m.anahtar] === 'number' ? k[m.anahtar] : null)),
+          borderColor: m.renk,
+          borderWidth: 3,
+          backgroundColor: m.renk,
+          tension: 0.25,
+          spanGaps: true,
+          pointRadius: veri.length < 4 ? 5 : 3
+        }))
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { labels: { usePointStyle: true } },
+          tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${tl(c.parsed.y)}` } }
+        },
+        scales: { y: { ticks: { callback: v => v + ' ₺' } } }
+      }
+    });
+  }
+
+  veriyiAl().then(veri => {
+    if (!Array.isArray(veri) || veri.length === 0) throw new Error('boş veri');
+    sayfayiDoldur(veri);
+    grafigiCiz(veri);
+  }).catch(() => { $('hata').hidden = false; });
+</script>
+</body>
+</html>
