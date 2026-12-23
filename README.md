@@ -1,13 +1,13 @@
 #Avokado Fiyat Takibi
 
-Birkaç marketin herkese açık ürün sayfasından adet avokado fiyatını günde bir kez okuyan, sonucu JSON dosyasında biriktiren ve bir grafik sayfasında gösteren proje.
+Birkaç marketin herkese açık ürün sayfasından avokado fiyatını günde bir kez okuyan, sonucu JSON dosyasında biriktiren ve bir grafik sayfasında gösteren proje.
 
-Kişisel ve eğitim amaçlı bir çalışmadır. Anılan marketlerle bir bağlantısı yoktur.
+Kişisel ve eğitim amaçlı bir projedir, marketlerle bağlantısı yoktur.
 
 
 ## Nasıl çalışır?
 
-1. `takip.py` her market için önce sitenin **`robots.txt`** kurallarını kontrol eder. Ürün sayfası yasaklıysa o marketi atlar.
+1. Fiyatlar marketlerin herkese açık ürün sayfalarından okunur. robots.txt kuralları kontrol edilir.
 2. Yasak yoksa ürün sayfasını bir kez açar ve fiyatı okur (`requests` + `BeautifulSoup`).
 3. Sonucu tarihle birlikte `data/avokado.json` dosyasına ekler.
 4. `index.html` bu JSON'u okuyup Chart.js ile çizgi grafik çizer.
@@ -16,9 +16,9 @@ Bir market bozulsa ya da erişimi kapatsa bile diğerleri çalışmaya devam ede
 
 ## Takip edilen marketler
 
-Şok | Fiyat sayfa içinde okunur |
-Happy Center | Fiyat şubeye göre değişebilir |
-Pekdemir | Denizli merkezli bölgesel zincir, fiyatlar adrese göre değişebilir |
+Şok 
+Happy Center 
+Pekdemir 
 
 ## Neden bazı marketler yok?
 
